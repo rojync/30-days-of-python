@@ -1,12 +1,23 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
+#x+x0
+def gradient_cor(w, e):
+    while w < e:
+        w = + 0.001
+    return w
 
-def gradient(x_cor, user_input):
-    while x_cor < user_input:
-        x_cor = + 0.001
+#f(x) function
+def f(v):
+    y_value = v**2
+    return y_value
 
-    return
+#calculate n
+def g(j,k):
+    #n = y-mx
+    n = f(j)-(acc_gradient(k,j)*j)
+    return n
+
 
 while(1):
 
@@ -14,7 +25,7 @@ while(1):
 
     while(1):
         try:
-            x0_point = float(input("Which x coordinate you want to know the gradient of?"))
+            x0_point = float(input("Which x coordinate you want to know the gradient of?(Choose betweeen -50 and 50)"))
             if((x0_point>=50) and (x0_point<=-50)):
                 print("Not acceptable Value")
             else:
@@ -22,11 +33,25 @@ while(1):
         except ValueError:
             print("Not acceptable input!")
 
-    gradient(x,x0_point)
 
+    #decreasing difference between x0_point and x
+    x_x0 = gradient_cor(x[0],x0_point)
 
-    fig, (ax1,ax2) = plt.subplots()
+    #acc lim_value
+    def acc_gradient(a,b):
+        gradient_calc = (f(a)-f(b))/(a-b)
+        return gradient_calc
 
+    #y = mx + n
+    gradient_graph = acc_gradient(x_x0,x0_point)*x0_point + g(x0_point,x_x0)
+    quadratic = x**2
+
+    fig, (ax1) = plt.subplots()
+
+    ax1.plot(x,quadratic,label="f(x) = x²")
+    ax1.plot(x,gradient_graph, label=f"f'(x) ={acc_gradient(x_x0,x0_point)}*x+{g(x0_point,x_x0)}")
+
+    ax1.legend()
     plt.show()
 
 

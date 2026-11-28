@@ -5,7 +5,7 @@
 # if i use and learn it through something i liked
 
 import matplotlib.pyplot as plt
-import numpy as np
+from numpy import *
 
 
 while(1):
@@ -30,7 +30,7 @@ while(1):
         except ValueError:
             print("Not acceptable step number!")
 
-    x = np.linspace(starting_point, ending_point, steps)
+    x = linspace(starting_point, ending_point, steps)
 
     while(1):
         function = input("What function do you want ploted? (x, x², x³)?")
