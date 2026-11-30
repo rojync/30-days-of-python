@@ -3,8 +3,9 @@ import numpy as np
 
 #x+x0
 def gradient_cor(w, e):
+    w=-50
     while w < e:
-        w = + 0.001
+        w += 0.01
     return w
 
 #f(x) function
@@ -16,6 +17,7 @@ def f(v):
 def g(j,k):
     #n = y-mx
     n = f(j)-(acc_gradient(k,j)*j)
+    n = round(n,2)
     return n
 
 
@@ -40,10 +42,11 @@ while(1):
     #acc lim_value
     def acc_gradient(a,b):
         gradient_calc = (f(a)-f(b))/(a-b)
+        gradient_calc = round(gradient_calc,2)
         return gradient_calc
 
     #y = mx + n
-    gradient_graph = acc_gradient(x_x0,x0_point)*x0_point + g(x0_point,x_x0)
+    gradient_graph = acc_gradient(x_x0,x0_point)*x + g(x0_point,x_x0)
     quadratic = x**2
 
     fig, (ax1) = plt.subplots()
